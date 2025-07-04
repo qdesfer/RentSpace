@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>Профіль користувача</title>
+    <style>
+
+    </style>
+</head>
+<body>
+<div th:replace="~{navbar :: navbar}"></div>
+
+
+<div class="container">
+    <div class="content">
+        <h1>Профіль</h1>
+        <p>Username: <span th:text="${username}"></span></p>
+        <p>Fio: <span th:text="${fio}"></span></p>
+        <p>Email: <span th:text="${email}"></span></p>
+        <p>Rating:
+            <span class="rating">
+                    <span class="stars">
+                        <span class="stars-filled" th:style="'width:' + ${rating * 20} + '%'"></span>
+                    </span>
+                    <span class="rating-value" th:text="${rating} + ' / 5'"></span>
+                </span>
+        </p>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit">Вийти</button>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>

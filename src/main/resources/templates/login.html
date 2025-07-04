@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Вхід</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{navbar :: navbar}"></div>
+
+
+<div class="form-container">
+    <h2>Вхід</h2>
+
+    <!-- Відображення помилки, якщо вхід невдалий -->
+    <div th:if="${param.error}" class="error-message">
+        Невірний логін або пароль.
+    </div>
+
+    <!-- Відображення повідомлення при виході -->
+    <div th:if="${param.logout}" class="success-message">
+        Ви успішно вийшли з системи.
+    </div>
+
+    <form th:action="@{/login}" method="post">
+        <label for="username">Логін:</label>
+        <input type="text" id="username" name="username" required>
+
+        <label for="password">Пароль:</label>
+        <input type="password" id="password" name="password" required>
+
+        <button type="submit">Увійти</button>
+    </form>
+
+    <p>Немає акаунту? <a th:href="@{/register}">Зареєструватися</a></p>
+</div>
+
+</body>
+</html>

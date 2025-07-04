@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+
+  <style>
+    .container3 {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+    }
+    h1 {
+      /*text-align: center;*/
+      margin-bottom: 1em;
+    }
+    .part1 {
+        margin: 1.5em;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    .part2{
+        display: flex;
+        flex-direction: column;
+        /*align-items: center;*/
+        justify-content: center;
+        margin-right: 20px;
+    }
+    .gallery {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: Arial, sans-serif;
+    }
+    .image-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      width: 500px; /* Збільшуємо ширину контейнера для більшого простору для кнопок */
+    }
+    #mainImage {
+      width: 400px;
+      height: 400px;
+      margin: 0 auto; /* Центруємо зображення */
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    .thumbnail {
+      width: 100px;
+      height: 100px;
+      margin: 10px;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .thumbnail:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    .nav-button {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.8);
+      color: #333;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      transition: background 0.3s, transform 0.2s;
+    }
+    .nav-button:hover {
+      background: rgba(255, 255, 255, 0.95);
+      transform: scale(1.1);
+    }
+    .prev-button {
+      left: -20px; /* Зсуваємо ліву кнопку далі від зображення */
+    }
+    .next-button {
+      right: -20px; /* Зсуваємо праву кнопку далі від зображення */
+    }
+    h2 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+    #thumbnails {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .no-images-message {
+      padding: 20px;
+      color: #666;
+      text-align: center;
+    }
+    p {
+      margin: 10px;
+    }
+  </style>
+</head>
+<body>
+<div th:replace="~{navbar :: navbar}"></div>
+<div class="container3">
+
+<div class="part1">
+  <h1 th:text="${flat.name}"></h1>
+  <div class="gallery">
+    <div th:if="${images != null and !images.isEmpty()}" class="image-container">
+      <button class="nav-button prev-button" onclick="prevImage()">&#10094;</button>
+      <img id="mainImage" th:src="@{'/uploads/' + ${images[0]}}" alt="">
+      <button class="nav-button next-button" onclick="nextImage()">&#10095;</button>
+    </div>
+
+    <div th:if="${images == null or images.isEmpty()}" class="no-images-message">
+      Для цієї квартири немає зображень
+    </div>
+
+    <div id="thumbnails" th:if="${images != null and !images.isEmpty()}">
+      <div th:each="image, stat : ${images}">
+        <img class="thumbnail" th:src="@{'/uploads/' + ${image}}" th:onclick="'changeImage(' + ${stat.index} + ')'" alt="">
+      </div>
+    </div>
+  </div>
+  <form action="/order" method="get" th:if="${flat.owner.id != userId}">
+    <input type="hidden" name="flatId" th:value="${flat.id}">
+    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+    <button type="submit">Замовити</button>
+  </form>
+  <div th:if="${flat.owner.id == userId}"> Це ваша квартира </div>
+
+</div>
+<div class="part2">
+  <h2>Деталі квартири</h2>
+  <p><strong>Ціна:</strong> <span th:text="${flat.price}"></span></p>
+  <p><strong>Категорія:</strong> <span th:text="${flat.category.name}"></span></p>
+  <p><strong>Місто:</strong> <span th:text="${flat.city.name}"></span></p>
+  <p><strong>Регіон:</strong> <span th:text="${flat.region.name}"></span></p>
+  <p><strong>Ціна:</strong> <span th:text="${flat.price}"></span></p>
+  <p><strong>Кімнати:</strong> <span th:text="${flat.roomsCount}"></span></p>
+  <p><strong>Опис:</strong> <span th:text="${flat.description}"></span></p>
+
+  <p>Rating:
+    <span class="rating">
+      <span class="stars">
+          <span class="stars-filled" th:style="'width:' + ${flat.flatRating * 20} + '%'"></span>
+      </span>
+      <span class="rating-value" th:text="${flat.flatRating} + ' / 5'"></span>
+  </span>
+  </p>
+</div>
+</div>
+
+<script th:inline="javascript">
+  // Отримуємо масив зображень із моделі Spring
+  const images = /*[[${images}]]*/ [];
+  let currentIndex = 0;
+
+  function changeImage(index) {
+    if (index >= 0 && index < images.length) {
+      currentIndex = index;
+      document.getElementById('mainImage').src = '/uploads/' + images[currentIndex];
+      highlightThumbnail();
+    }
+  }
+
+  function prevImage() {
+    currentIndex = (currentIndex - 1 + images.length) % images.length;
+    document.getElementById('mainImage').src = '/uploads/' + images[currentIndex];
+    highlightThumbnail();
+  }
+
+  function nextImage() {
+    currentIndex = (currentIndex + 1) % images.length;
+    document.getElementById('mainImage').src = '/uploads/' + images[currentIndex];
+    highlightThumbnail();
+  }
+
+  function highlightThumbnail() {
+    // Додаткова функція для підсвічування активної мініатюри (можна реалізувати за бажанням)
+    const thumbnails = document.getElementsByClassName('thumbnail');
+    for (let i = 0; i < thumbnails.length; i++) {
+      if (i === currentIndex) {
+        thumbnails[i].style.border = '2px solid #4a90e2';
+      } else {
+        thumbnails[i].style.border = 'none';
+      }
+    }
+  }
+
+  // Підсвітити першу мініатюру при завантаженні
+  window.onload = function() {
+    if (images.length > 0) {
+      highlightThumbnail();
+    }
+  };
+</script>
+</body>
+</html>

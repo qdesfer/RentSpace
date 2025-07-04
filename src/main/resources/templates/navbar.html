@@ -1,0 +1,16 @@
+<!-- templates/fragments/navbar.html -->
+<div th:fragment="navbar">
+  <nav class="navbar">
+    <ul>
+      <li><a href="/" th:href="@{/}">Головна</a></li>
+      <li><a href="/flats" th:href="@{/flats}">Квартири</a></li>
+
+      <li th:if="${username != null}"><a href="/flats/rent" th:href="@{/flats/rent}">Оренда</a></li>
+      <li th:if="${username != null}"><a href="/flats/sale" th:href="@{/flats/sale}">Здати</a></li>
+      <li th:if="${username != null}"><a href="/profile" th:href="@{/profile}">Профіль</a></li>
+
+      <li th:if="${username == null}"><a href="/login" th:href="@{/login}">Логін</a></li>
+      <li th:if="${username == null}"><a href="/register" th:href="@{/register}">Реєстрація</a></li>
+    </ul>
+  </nav>
+</div>

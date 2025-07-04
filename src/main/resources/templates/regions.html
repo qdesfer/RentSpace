@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Вибір регіону та міста</title>
+</head>
+<body>
+<h3>Оберіть регіон</h3>
+<label for="regionSelect">Регіон:</label>
+<select id="regionSelect">
+    <option value="">-- Виберіть регіон --</option>
+    <option th:each="region : ${regions}" th:value="${region.id}" th:text="${region.name}"></option>
+</select>
+
+<h3>Оберіть місто</h3>
+<label for="citySelect">Місто:</label>
+<select id="citySelect" disabled>
+    <option value="">-- Спочатку виберіть регіон --</option>
+</select>
+
+<script th:src="@{/js/cityByRegion.js}"></script>
+
+</body>
+</html>

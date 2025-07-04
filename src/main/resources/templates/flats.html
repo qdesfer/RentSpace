@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sale</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+
+        .all-container {
+            display: grid;
+            grid-template-columns: 1fr 4fr;
+        }
+        .filter-container {
+            display: flex;
+            flex-direction: column;
+
+            padding: 15px;
+            margin: 20px;
+            border-radius: 8px;
+            width: 100%;
+
+        }
+
+        /* Стилі для label */
+        .filter-container label {
+            display: block;
+            text-align: left;
+            margin-top: 10px;
+            margin-bottom: 4px;
+            font-weight: 500;
+            color: #444;
+            font-size: 0.9rem;
+        }
+
+        /* Стилі для input */
+        .filter-container input {
+            width: 70%;
+            padding: 8px;
+            margin: 3px 0 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        /* Стилі для select */
+        .filter-container select {
+            width: 80%;
+            padding: 8px;
+            margin: 3px 0 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background-color: #f9f9f9;
+            font-size: 0.9rem;
+        }
+
+        /* Ховер ефекти */
+        .filter-container select:hover,
+        .filter-container input:hover {
+            border-color: #999;
+        }
+
+        /* Фокус ефекти */
+        .filter-container select:focus,
+        .filter-container input:focus {
+            outline: none;
+            border-color: #5c61b8;
+            box-shadow: 0 0 4px rgba(92, 97, 184, 0.4);
+        }
+
+        /* Стилі для кнопок фільтрів */
+        .filter-container button {
+            background-color: #5c61b8;
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 0.95rem;
+            margin-top: 15px;
+            transition: background-color 0.3s ease;
+        }
+
+        .filter-container button:hover {
+            background-color: #4c51a8;
+        }
+
+        /* Групування елементів фільтрів */
+        .filter-group {
+            margin-bottom: 12px;
+        }
+        .filter-container button{
+            width: 70%;
+        }
+
+    </style>
+</head>
+<body>
+<div th:replace="~{navbar :: navbar}"></div>
+<div class="all-container">
+    <form action="/flats" method="get" class="filter-container">
+        <label for="regionSelect">Регіон:</label>
+        <select id="regionSelect" name="regionId">
+            <option value="">-- Виберіть регіон --</option>
+            <option th:each="region : ${regions}" th:value="${region.id}" th:text="${region.name}"></option>
+        </select>
+
+        <label for="citySelect">Місто:</label>
+        <select id="citySelect" name="cityId">
+            <option value="">-- Спочатку виберіть регіон --</option>
+        </select>
+
+        <label for="minPrice">Мін. ціна:</label>
+        <input type="number" id="minPrice" step="10.00" name="minPrice" placeholder="Мін. ціна">
+
+        <label for="maxPrice">Макс. ціна:</label>
+        <input type="number" id="maxPrice" step="10.00" name="maxPrice" placeholder="Макс. ціна">
+
+        <label for="minRating">Мін. рейтинг:</label>
+        <input type="number" id="minRating" step="0.1" name="minRating" placeholder="Мін. рейтинг">
+
+        <label for="maxRating">Макс. рейтинг:</label>
+        <input type="number" id="maxRating" step="0.1" name="maxRating" placeholder="Макс. рейтинг">
+
+        <label for="roomsCount">Кількість кімнат:</label>
+        <input type="number" id="roomsCount" name="roomsCount" placeholder="Кімнат">
+
+        <label for="categorySelect">Категорія:</label>
+        <select id="categorySelect" name="categoryId">
+            <option value="">-- Виберіть категорію --</option>
+            <option th:each="category : ${categories}" th:value="${category.id}" th:text="${category.name}"></option>
+        </select>
+
+        <button type="submit">Пошук</button>
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+    </form>
+
+    <div class="container2">
+        <div class="flats-grid">
+            <div class="flat-card" th:each="flat : ${flats}">
+                <h3 th:text="${flat.name}"></h3>
+                <div class="flat-details">
+                    <p><strong>Категорія:</strong> <span th:text="${flat.category.name}"></span></p>
+                    <p><strong>Місто:</strong> <span th:text="${flat.city.name}"></span></p>
+                    <p><strong>Регіон:</strong> <span th:text="${flat.region.name}"></span></p>
+                    <p><strong>Ціна:</strong> <span th:text="${flat.price}"></span></p>
+                    <p><strong>Кімнати:</strong> <span th:text="${flat.roomsCount}"></span></p>
+
+                    <div class="flat-actions">
+                        <form action="/flats/flat" method="get">
+                            <button type="submit">Деталі</button>
+                            <input type="hidden" name="flatId" th:value="${flat.id}">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                        </form>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+<script th:src="@{/js/cityByRegion.js}"></script>
+
+</body>
+</html>

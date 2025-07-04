@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title}">Оренда квартир</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+
+<div th:replace="~{navbar :: navbar}"></div>
+<!-- Background content -->
+<div class="background">
+    <div class="content">
+        <h1>RentSpace</h1>
+        <h2>Проект для оренди квартир</h2>
+        <p>Наш сайт пропонує зручний сервіс для пошуку та оренди квартир по всій країні.</p>
+    </div>
+    <div class="content">
+        <p>При реєстрації ви можете орендувати або здати квартиру, скориставшись зручним сервісом для пошуку та розміщення житла по всій країні. </p>
+    </div>
+    <div class="content">
+        <p>Знайдіть ідеальне житло або запропонуйте своє для оренди, щоб задовольнити потреби інших користувачів.</p>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,341 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #ccebff; /* Фон сайту */
+    font-family: Arial, sans-serif;
+}
+
+.navbar {
+    display: flex;
+    justify-content: center;
+    background-color: #488ae1; /* Фон навбару */
+    padding: 15px;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+.navbar li {
+    margin: 0 15px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+    font-size: 1.1rem;
+    padding: 10px 15px;
+}
+
+.navbar a:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+    border-radius: 5px;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 70vh;
+    padding: 20px;
+    flex-direction: column;
+
+}
+
+.content {
+    /*background-color: #C6DEA6; !* Фон блоку *!*/
+    background-color: #a6b8de;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    max-width: 600px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 1.2rem;
+    line-height: 1.5;
+}
+
+/* === СТИЛІ ДЛЯ ФОРМ ВХОДУ ТА РЕЄСТРАЦІЇ === */
+/* === СТИЛІ ДЛЯ ФОРМ ВХОДУ ТА РЕЄСТРАЦІЇ === */
+.form-container {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 100%;
+    max-width: 600px;
+    margin: 80px auto 30px; /* Додано відступ зверху, щоб не перекривати навбар */
+    position: relative; /* Змінено з absolute на relative */
+    transform: none; /* Видалено трансформацію */
+}
+
+/* Стилі для заголовка форми */
+.form-container h2 {
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 1.8rem;
+}
+
+/* Покращені стилі для label */
+.form-container label {
+    display: block;
+    text-align: left;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #444;
+}
+
+/* Покращені стилі для input */
+.form-container input {
+    width: calc(100% - 20px);
+    padding: 10px;
+    margin: 5px 0 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+/* Стилі для select та textarea */
+.form-container select,
+.form-container textarea {
+    width: calc(100% - 20px);
+    padding: 10px;
+    margin: 5px 0 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    font-size: 1rem;
+}
+
+/* Стилі для textarea */
+.form-container textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Покращені стилі для кнопки */
+.form-container button {
+    background-color: #5c61b8;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 1.1rem;
+    margin-top: 20px;
+    transition: background-color 0.3s ease;
+}
+
+/* Ховер для кнопки */
+.form-container button:hover {
+    background-color: #4c51a8;
+}
+
+/* Стилі для select при наведенні */
+.form-container select:hover,
+.form-container textarea:hover,
+.form-container input:hover {
+    border-color: #999;
+}
+
+/* Стилі для select та textarea при фокусі */
+.form-container select:focus,
+.form-container textarea:focus,
+.form-container input:focus {
+    outline: none;
+    border-color: #5c61b8;
+    box-shadow: 0 0 5px rgba(92, 97, 184, 0.5);
+}
+
+/* Стилі для групування полів форми */
+.form-group {
+    margin-bottom: 15px;
+}
+
+/* Медіа-запит для мобільних пристроїв */
+@media (max-width: 768px) {
+    .form-container {
+        padding: 20px;
+        margin: 60px auto 20px;
+        max-width: 90%;
+    }
+
+    .form-container button {
+        padding: 10px;
+    }
+}
+
+/* Повідомлення про помилки або успіх */
+.error-message {
+    color: red;
+    margin-bottom: 10px;
+}
+
+.success-message {
+    color: green;
+    margin-bottom: 10px;
+}
+button {
+    background-color: #5c61b8;  /* Темно-синій фон */
+    color: #d8f3f6;               /* Білий текст */
+    border: none;               /* Без рамки */
+    padding: 15px 32px;         /* Відступи */
+    text-align: center;         /* Центрування тексту */
+    text-decoration: none;      /* Без підкреслення */
+    display: inline-block;      /* Інлайн-блок */
+    font-size: 16px;            /* Розмір шрифту */
+    font-weight: bold;
+    margin: 4px 2px;            /* Відступи */
+    cursor: pointer;           /* Курсор у вигляді руки */
+    border-radius: 4px;         /* Заокруглені кути */
+    transition: background-color 0.3s ease;  /* Анімація при зміні фону */
+}
+
+/* Ховер ефект для кнопки */
+button:hover {
+    background-color: #002244;  /* Темно-синій фон при наведенні */
+}
+
+/* Стиль для кнопки при натисканні */
+button:active {
+    background-color: #001f33;  /* Ще темніший синій при натисканні */
+    box-shadow: 0 5px #666, 0 -3px 5px rgba(0, 0, 0, 0.1);  /* Тінь */
+    transform: translateY(4px);  /* Легке "погруження" кнопки */
+}
+
+/* Стиль для кнопки при деактивації (disabled) */
+button:disabled {
+    background-color: #cccccc;  /* Сірий фон */
+    cursor: not-allowed;        /* Курсор у вигляді заблокованого */
+    opacity: 0.6;               /* Напівпрозорий вигляд */
+}
+.container2 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /*height: 100vh;*/
+    padding: 20px;
+    flex-direction: column;
+}
+/* Стилі для сітки карток */
+.flats-grid {
+    display: grid;
+    /*wrap*/
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 1200px;
+    margin-top: 20px;
+}
+
+/* Стилі для карток квартир */
+.flat-card {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.flat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.flat-card h3 {
+    color: #5c61b8;
+    margin-top: 0;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.flat-details p {
+    margin: 8px 0;
+    font-size: 1rem;
+}
+
+.flat-details strong {
+    color: #555;
+}
+
+/* Покращення існуючих стилів для контейнера */
+.container2 {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 20px;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Стилі для форм з кнопками */
+.container2 form {
+    margin-bottom: 10px;
+}
+/* Спеціальні стилі для кнопок всередині карток */
+.flat-card button {
+    padding: 8px 15px;  /* Зменшений розмір відступів */
+    font-size: 14px;    /* Зменшений розмір шрифту */
+    margin: 5px;        /* Менший зовнішній відступ */
+    width: auto;        /* Автоматична ширина за вмістом */
+}
+
+/* Стилі для контейнера кнопок у картці */
+.flat-card .flat-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+/* Стилі для форм у картці */
+.flat-card form {
+    display: inline-block;
+    margin: 0;
+}
+
+/*рейтинг*/
+.rating {
+    display: inline-flex;
+    align-items: center;
+}
+.stars {
+    position: relative;
+    display: inline-block;
+    font-size: 27px;
+    color: #ddd;
+}
+.stars::before {
+    content: "★★★★★";
+}
+.stars-filled {
+    position: absolute;
+    top: 0;
+    left: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    color: #cd65e4;
+}
+.stars-filled::before {
+    content: "★★★★★";
+}
+.rating-value {
+    margin-left: 10px;
+    font-size: 16px;
+}

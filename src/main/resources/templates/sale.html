@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sale</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{navbar :: navbar}"></div>
+<div class="container2">
+    <form action="/flats/addFlat" method="get">
+        <button type="submit">Додати квартиру</button>
+    </form>
+    <form action="/flats/generateFlat" method="post">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+        <button type="submit">Генерувати квартиру</button>
+    </form>
+    <div th:text="${size1}"></div>
+    <div th:text="${size2}"></div>
+    <div th:text="${size3}"></div>
+    <div th:text="${size4}"></div>
+    <h1>Здається</h1>
+    <div class="flats-grid">
+        <div class="flat-card" th:each="entry : ${orderFlatMap1}">
+            <h3 th:text="${entry.value.name}"></h3>
+            <div class="flat-details">
+                <p><strong>Категорія:</strong> <span th:text="${entry.value.category.name}"></span></p>
+                <p><strong>Місто:</strong> <span th:text="${entry.value.city.name}"></span></p>
+                <p><strong>Регіон:</strong> <span th:text="${entry.value.region.name}"></span></p>
+                <p><strong>Ціна:</strong> <span th:text="${entry.value.price}"></span></p>
+                <p><strong>Кімнати:</strong> <span th:text="${entry.value.roomsCount}"></span></p>
+                <p><strong>Старт:</strong> <span th:text="${entry.key.startDate}"></span></p>
+                <p><strong>Місяці:</strong> <span th:text="${entry.key.monthCount}"></span></p>
+                <p><strong>Власник:</strong> <span th:text="${entry.value.owner.fio} + ' ' + ${entry.value.owner.email}"></span></p>
+                <p><strong>Користувач:</strong> <span th:text="${entry.key.user.fio}"></span></p>
+                <div class="flat-actions">
+                    <form action="/order/review" method="get">
+                        <button type="submit">Завершити</button>
+                        <input type="hidden" name="orderId" th:value="${entry.key.id}">
+                        <input type="hidden" name="fromId" th:value="${entry.key.user.id}">
+                        <input type="hidden" name="toId" th:value="${entry.value.owner.id}">
+                        <input type="hidden" name="statusName" th:value="'Відгук Клієнта'" >
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h1>Напишіть відгук</h1>
+    <div class="flats-grid">
+        <div class="flat-card" th:each="entry : ${orderFlatMap2}">
+            <h3 th:text="${entry.value.name}"></h3>
+            <div class="flat-details">
+                <p><strong>Категорія:</strong> <span th:text="${entry.value.category.name}"></span></p>
+                <p><strong>Місто:</strong> <span th:text="${entry.value.city.name}"></span></p>
+                <p><strong>Регіон:</strong> <span th:text="${entry.value.region.name}"></span></p>
+                <p><strong>Ціна:</strong> <span th:text="${entry.value.price}"></span></p>
+                <p><strong>Кімнати:</strong> <span th:text="${entry.value.roomsCount}"></span></p>
+                <p><strong>Старт:</strong> <span th:text="${entry.key.startDate}"></span></p>
+                <p><strong>Місяці:</strong> <span th:text="${entry.key.monthCount}"></span></p>
+                <p><strong>Власник:</strong> <span th:text="${entry.value.owner.fio} + ' ' + ${entry.value.owner.email}"></span></p>
+                <p><strong>Користувач:</strong> <span th:text="${entry.key.user.fio}"></span></p>
+                <div class="flat-actions">
+                    <form action="/order/review" method="get">
+                        <button type="submit">Завершити</button>
+                        <input type="hidden" name="orderId" th:value="${entry.key.id}">
+                        <input type="hidden" name="fromId" th:value="${entry.key.user.id}">
+                        <input type="hidden" name="toId" th:value="${entry.value.owner.id}">
+                        <input type="hidden" name="statusName" th:value="'Відгук Клієнта'" >
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h1>Активні квартири</h1>
+    <div class="flats-grid">
+        <div class="flat-card" th:each="flat : ${flats1}">
+            <h3 th:text="${flat.name}"></h3>
+            <div class="flat-details">
+                <p><strong>Категорія:</strong> <span th:text="${flat.category.name}"></span></p>
+                <p><strong>Місто:</strong> <span th:text="${flat.city.name}"></span></p>
+                <p><strong>Регіон:</strong> <span th:text="${flat.region.name}"></span></p>
+                <p><strong>Ціна:</strong> <span th:text="${flat.price}"></span></p>
+                <p><strong>Кімнати:</strong> <span th:text="${flat.roomsCount}"></span></p>
+
+                <div class="flat-actions">
+                    <form action="/flats/editFlat" method="get">
+                        <button type="submit">Редагувати</button>
+                        <input type="hidden" name="flatId" th:value="${flat.id}">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                    </form>
+
+                    <form action="/flats/upload" method="post">
+                        <input type="hidden" name="flatId" th:value="${flat.id}">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                        <button type="submit">Фото</button>
+                    </form>
+                    <form action="/flats/deleteFlat" method="post">
+                        <button type="submit">Видалити</button>
+                        <input type="hidden" name="flatId" th:value="${flat.id}">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <h1>Архівовані квартири</h1>
+    <div class="flats-grid">
+        <div class="flat-card" th:each="flat : ${flats2}">
+            <h3 th:text="${flat.name}"></h3>
+            <div class="flat-details">
+                <p><strong>Категорія:</strong> <span th:text="${flat.category.name}"></span></p>
+                <p><strong>Місто:</strong> <span th:text="${flat.city.name}"></span></p>
+                <p><strong>Регіон:</strong> <span th:text="${flat.region.name}"></span></p>
+                <p><strong>Ціна:</strong> <span th:text="${flat.price}"></span></p>
+                <p><strong>Кімнати:</strong> <span th:text="${flat.roomsCount}"></span></p>
+
+                <div class="flat-actions">
+                    <form action="/flats/editFlat" method="get">
+                        <button type="submit">Редагувати</button>
+                        <input type="hidden" name="flatId" th:value="${flat.id}">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                    </form>
+
+                    <form action="/flats/upload" method="post">
+                        <input type="hidden" name="flatId" th:value="${flat.id}">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                        <button type="submit">Фото</button>
+                    </form>
+                    <form action="/flats/deleteFlat" method="post">
+                        <button type="submit">Видалити</button>
+                        <input type="hidden" name="flatId" th:value="${flat.id}">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+</body>
+</html>

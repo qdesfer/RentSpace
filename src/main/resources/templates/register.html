@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Реєстрація</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Реєстрація</h2>
+    <form action="/register" method="post">
+        <label for="login">Логін:</label>
+        <input type="text" id="login" name="login" required>
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+        <label for="password">Пароль:</label>
+        <input type="password" id="password" name="password" required>
+
+        <label for="fio">ПІБ:</label>
+        <input type="text" id="fio" name="fio" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="birthDate">Дата народження:</label>
+        <input type="date" id="birthDate" name="birthDate">
+
+        <h3>Оберіть регіон</h3>
+        <label for="regionSelect">Регіон:</label>
+        <select id="regionSelect" name="regionId">
+            <option value="">-- Виберіть регіон --</option>
+            <option th:each="region : ${regions}" th:value="${region.id}" th:text="${region.name}"></option>
+        </select>
+
+        <h3>Оберіть місто</h3>
+        <label for="citySelect">Місто:</label>
+        <select id="citySelect" name="cityId">
+            <option value="">-- Спочатку виберіть регіон --</option>
+        </select>
+        <button type="submit">Зареєструватися</button>
+    </form>
+</div>
+
+<script th:src="@{/js/cityByRegion.js}"></script>
+</body>
+</html>
